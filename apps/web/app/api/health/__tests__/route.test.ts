@@ -15,21 +15,20 @@ describe("GET /api/health", () => {
     queryRawMock.mockReset();
   });
 
-  it("returns 200 with { status: 'ok' } when the database check succeeds", async () => {
-    queryRawMock.mockResolvedValueOnce([{ "?column?": 1 }]);
+  it("returns 200 with { status: 'ok' } without touching the database", async () => {
+    const response = await GET();
+
+    expect(response.status).toBe(200);
+    await expect(response.json()).resolves.toEqual({ status: "ok" });
+    expect(queryRawMock).not.toHaveBeenCalled();
+  });
+
+  it("stays 200 while the database is down", async () => {
+    queryRawMock.mockRejectedValue(new Error("connection refused"));
 
     const response = await GET();
 
     expect(response.status).toBe(200);
     await expect(response.json()).resolves.toEqual({ status: "ok" });
-  });
-
-  it("returns 503 with { status: 'error' } when the database check fails", async () => {
-    queryRawMock.mockRejectedValueOnce(new Error("connection refused"));
-
-    const response = await GET();
-
-    expect(response.status).toBe(503);
-    await expect(response.json()).resolves.toEqual({ status: "error" });
   });
 });

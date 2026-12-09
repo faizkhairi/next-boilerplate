@@ -11,7 +11,7 @@ A self-contained Next.js monorepo template for building SaaS applications: no Cl
 - **Email**: React Email templates (welcome, verify, reset password) sent through Nodemailer; Mailpit catches everything locally
 - **UI**: shadcn/ui components on Tailwind CSS 4, dark mode, Lucide icons
 - **Payments (opt-in)**: Stripe checkout (redirect-based) and webhook handling, only active once `STRIPE_SECRET_KEY` is set
-- **Security**: CSP and other security headers on every route, in-memory rate limiting on auth endpoints, an `/api/health` endpoint for uptime checks
+- **Security**: CSP and other security headers on every route, in-memory rate limiting on auth endpoints, `/api/health` (liveness) and `/api/ready` (readiness) probe endpoints
 - **Monorepo**: Turborepo + pnpm workspaces, `apps/web` (Next.js), `apps/docs` (VitePress), shared `packages/database`, `packages/email`, `packages/payments`, `packages/typescript-config`
 - **CI**: lint, typecheck, unit tests with an enforced coverage floor, build on Node 22 and 24, `pnpm audit`, gitleaks secret scanning and a Playwright E2E job, all in GitHub Actions
 - **Dependabot**: weekly grouped updates for npm and GitHub Actions
@@ -145,7 +145,7 @@ next-boilerplate/
 │   ├── web/                      # Next.js 16 application
 │   │   ├── app/
 │   │   │   ├── auth/             # /auth/*: login, register, forgot/reset password, verify
-│   │   │   ├── api/              # Route handlers (auth, register, health, stripe, admin)
+│   │   │   ├── api/              # Route handlers (auth, register, health, ready, stripe, admin)
 │   │   │   └── dashboard/        # Protected routes, incl. the Stripe subscription page
 │   │   ├── components/ui/        # shadcn/ui components
 │   │   ├── lib/                  # Auth config, rate limiting, validation, logging
@@ -188,7 +188,7 @@ pnpm start
 ```
 Run PostgreSQL alongside the app (`docker-compose.yml` covers local Postgres + Mailpit; run your own Postgres in production) and set environment variables via your process manager or container runtime.
 
-Before deploying: apply pending migrations against the production database with `pnpm --filter @repo/database exec prisma migrate deploy` (there is no dedicated package.json script for this; `db:migrate` runs `prisma migrate dev`, which is for local development only), set all required environment variables, and confirm `/api/health` returns `200` after the deploy.
+Before deploying: apply pending migrations against the production database with `pnpm --filter @repo/database exec prisma migrate deploy` (there is no dedicated package.json script for this; `db:migrate` runs `prisma migrate dev`, which is for local development only), set all required environment variables, and confirm `/api/ready` returns `200` after the deploy. `/api/health` is a liveness check that never touches the database, so a database outage cannot trigger a restart loop; `/api/ready` runs a cheap `SELECT 1`, returns `503` and logs the error if it fails. Both skip the auth proxy.
 
 ## Tech Stack
 
