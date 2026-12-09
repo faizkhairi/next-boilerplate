@@ -11,6 +11,11 @@ describe("proxy matcher", () => {
     expect(matcher.test("/api/ready")).toBe(false);
   });
 
+  it("only skips the exact probe paths, not routes that share the prefix", () => {
+    expect(matcher.test("/api/healthz")).toBe(true);
+    expect(matcher.test("/api/ready-orders")).toBe(true);
+  });
+
   it("still runs for pages and other API routes", () => {
     expect(matcher.test("/dashboard")).toBe(true);
     expect(matcher.test("/auth/login")).toBe(true);

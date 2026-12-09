@@ -52,6 +52,6 @@ export const config = {
      * - api/health and api/ready (probes skip the JWT decode)
      * - public files (public directory)
      */
-    '/((?!_next/static|_next/image|favicon.ico|api/health|api/ready|.*\\.png$|.*\\.jpg$|.*\\.svg$).*)',
+    '/((?!_next/static|_next/image|favicon.ico|api/health$|api/ready$|.*\\.png$|.*\\.jpg$|.*\\.svg$).*)',
   ],
 }
