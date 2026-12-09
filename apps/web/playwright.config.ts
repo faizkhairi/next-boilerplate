@@ -43,7 +43,8 @@ export default defineConfig({
     // `pnpm start`: the pnpm wrapper does not pass the shutdown signal on,
     // so teardown hung until Playwright's 10 minute limit.
     command: process.env.CI ? "next start" : "next dev",
-    url: baseURL,
+    // Readiness checks the database too, so specs start only once it answers.
+    url: `${baseURL}/api/ready`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
   },
