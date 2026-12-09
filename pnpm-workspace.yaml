@@ -30,3 +30,9 @@ overrides:
   # plugin downgrade. Pulled in by Prisma's CLI even though this project
   # uses the Postgres adapter.
   mysql2: ^3.22.0
+  # GHSA-7589-6fvf-x4pw: effect <=3.22.0 is pinned exactly (3.20.0) by
+  # @prisma/config and @hookform/resolvers, so a lockfile refresh cannot move it.
+  effect: ^3.22.1
+  # GHSA-37g9-w4hg-h9qr: ws <8.23.0. socket.io-adapter (react-email dev server)
+  # pins 8.21.3 exactly.
+  "ws@>=8.0.0 <8.23.0": ^8.23.1
