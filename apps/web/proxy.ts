@@ -49,8 +49,9 @@ export const config = {
      * - _next/static (static files)
      * - _next/image (image optimization)
      * - favicon.ico (favicon file)
+     * - api/health and api/ready (probes skip the JWT decode)
      * - public files (public directory)
      */
-    '/((?!_next/static|_next/image|favicon.ico|.*\\.png$|.*\\.jpg$|.*\\.svg$).*)',
+    '/((?!_next/static|_next/image|favicon.ico|api/health|api/ready|.*\\.png$|.*\\.jpg$|.*\\.svg$).*)',
   ],
 }
