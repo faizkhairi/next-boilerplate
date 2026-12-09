@@ -1,21 +1,14 @@
 import { NextResponse } from 'next/server'
-import { prisma } from '@/lib/db'
 
 /**
  * GET /api/health
  *
- * Health check endpoint for monitoring and load balancers.
- * Runs a cheap query to confirm the database is reachable.
+ * Liveness probe: answers 200 while the process is serving requests.
+ * It never touches the database, so a database outage cannot make an
+ * orchestrator restart a healthy process. Use /api/ready for dependency checks.
  *
  * @returns {200} { status: "ok" }
- * @returns {503} { status: "error" } - database connection failed
  */
 export async function GET() {
-  try {
-    await prisma.$queryRaw`SELECT 1`
-
-    return NextResponse.json({ status: 'ok' }, { status: 200 })
-  } catch {
-    return NextResponse.json({ status: 'error' }, { status: 503 })
-  }
+  return NextResponse.json({ status: 'ok' }, { status: 200 })
 }
