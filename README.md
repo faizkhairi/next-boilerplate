@@ -202,7 +202,7 @@ Before deploying: apply pending migrations against the production database with 
 | UI | shadcn/ui + Tailwind CSS | ^4.3.3 |
 | Forms | React Hook Form + Zod | ^7.89.0 / ^4.6.5 |
 | Payments | Stripe (opt-in) | ^22.6.2 |
-| Monorepo | Turborepo + pnpm | ^2.11.4 / 12.6.0 |
+| Monorepo | Turborepo + pnpm | ^2.11.13 / 12.29.0 |
 | Testing | Vitest + Playwright | ^5.0.2 / ^1.63.0 |
 
 ## Contributing

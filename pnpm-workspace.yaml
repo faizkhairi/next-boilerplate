@@ -29,10 +29,19 @@ overrides:
   # GHSA-3f6p-5ww8-9rcr: mysql2 <3.22.0 leaks credentials via an auth
   # plugin downgrade. Pulled in by Prisma's CLI even though this project
   # uses the Postgres adapter.
-  mysql2: ^3.22.0
+  # Floor raised to 3.25.0 for the later mysql2 advisory on <=3.24.6.
+  mysql2: ^3.25.0
   # GHSA-7589-6fvf-x4pw: effect <=3.22.0 is pinned exactly (3.20.0) by
   # @prisma/config and @hookform/resolvers, so a lockfile refresh cannot move it.
   effect: ^3.22.1
   # GHSA-37g9-w4hg-h9qr: ws <8.23.0. socket.io-adapter (react-email dev server)
   # pins 8.21.3 exactly.
   "ws@>=8.0.0 <8.23.0": ^8.23.1
+  # GHSA-g3hv-75wg-m249 and GHSA-c859-jr93-m5j4: minimatch 7.0 to 11.0.7.
+  # typescript-estree pins ^10; 11 keeps the named exports it imports.
+  minimatch@^10: ^11.0.10
+  # GHSA-wp8c-jm64-5g84: parse5 <8.1.1. jsdom allows ^8, so this only raises the floor.
+  parse5@^8: ^8.1.1
+  # GHSA-42h4-gpjh-8xhf and GHSA-67qx-9g9r-35qr: domutils <=4.0.2, fixed only in
+  # 4.1.0. htmlparser2 (via html-to-text, used to render plain text email) pins ^3.
+  domutils@^3: ^4.1.2
