@@ -16,7 +16,7 @@
     "test:e2e:ui": "playwright test --ui"
   },
   "dependencies": {
-    "@hookform/resolvers": "^5.9.1",
+    "@hookform/resolvers": "^7.0.38",
     "@repo/database": "workspace:*",
     "@repo/email": "workspace:*",
     "@repo/payments": "workspace:*",
